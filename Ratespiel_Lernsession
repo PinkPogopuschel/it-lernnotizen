@@ -1,0 +1,40 @@
+import random
+
+def begruessung(name):
+    print("Hallo", name, "und viel Glück!")
+
+begruessung("Tom")
+
+print("Willkommen beim Zahlenratespiel!")
+
+
+weiterspielen = "ja"
+
+while weiterspielen == "ja":
+    geheimzahl = random.randint(1, 100)
+    maximal = 10
+    print("Ich denke mir  eine Zahl zwischen 1 und 100.")
+    print("Du hast", maximal, "Versuche.")
+
+
+    tipp = 0
+    versuche = 0
+
+    while tipp != geheimzahl and versuche < maximal:
+        tipp = int(input("Dein Tipp: "))
+        versuche = versuche + 1
+
+        if tipp < geheimzahl:
+            print("Zu klein!")
+        elif tipp > geheimzahl:
+            print("Zu groß!")
+
+    if tipp == geheimzahl:
+        print("Richtig! Du hast gewonnen!")
+        print("Versuche:", versuche)
+    else:
+        print("Leider verloren! Die Zahl war", geheimzahl)
+
+    weiterspielen = input("Nochmal spielen (ja/nein): ")
+
+print("Danke fürs Spielen!")
